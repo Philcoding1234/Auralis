@@ -1,0 +1,22 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "layers": [
+    {
+      "name": "Infrarot",
+      "mode": "Verlauf",
+      "x": 960,
+      "y": 540,
+      "w": 1920,
+      "h": 1080,
+      "angle": 0,
+      "alpha": 1,
+      "depth": 0,
+      "count": 60,
+      "color": "#eb356b",
+      "second": "#ffc170",
+      "keys": [],
+      "frag": "\nvarying vec2 v_TexCoord;\nuniform float g_Time,bright,opacity,bass;\nuniform vec3 tint,second;\nvoid main(){\n vec2 q=(v_TexCoord-.5)*vec2(1.777,1.);\n float r=length(q);\n float angle=atan(q.y,q.x);\n vec3 c=tint*.06;\n for(int i=1;i<19;i++){\n    float j=float(i);\n    float x=angle+j*.17+g_Time*.24;\n    float edge=.052+j*.036+.04*sin(x*3.)+.022*sin(5.*x);\n    float dist=abs(edge-r-.05*bass);\n    c+=mix(tint,second,j/19.)*.0025/(.002+dist);\n }\n gl_FragColor=vec4(c*bright,opacity);\n}\n"
+    }
+  ]
+}

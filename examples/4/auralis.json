@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "Infrarot",
+  "author": "Auralis",
+  "type": "scene",
+  "version": "1.0",
+  "tags": "Abstrakt",
+  "file": "scene.json",
+  "license": "GPL-3.0",
+  "preview": "preview.jpg"
+}

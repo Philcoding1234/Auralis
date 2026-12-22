@@ -1,0 +1,22 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "layers": [
+    {
+      "name": "Stromlinien",
+      "mode": "Verlauf",
+      "x": 960,
+      "y": 540,
+      "w": 1920,
+      "h": 1080,
+      "angle": 0,
+      "alpha": 1,
+      "depth": 0,
+      "count": 60,
+      "color": "#16f5cf",
+      "second": "#5456ff",
+      "keys": [],
+      "frag": "\nvarying vec2 v_TexCoord;\nuniform float g_Time,bright,opacity,bass;\nuniform vec3 tint,second;\nvoid main(){\n vec2 p=v_TexCoord-.5;\n float t=g_Time*.25;\n vec3 c=tint*.08;\n for(int i=1;i<34;i++){\n  float n=float(i)/34.;\n  float y=p.y+.15*sin(p.x*6.+t+n*3.)+.18*cos(p.x*3.-t+n*2.)+.4*(n-.5);\n  float l=.0017/(.002+abs(y));\n  c+=mix(tint,second,n)*l*(.54+bass);\n }\n gl_FragColor=vec4(c*bright,opacity);\n}\n"
+    }
+  ]
+}

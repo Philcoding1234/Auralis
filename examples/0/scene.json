@@ -1,0 +1,22 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "layers": [
+    {
+      "name": "Abendgrat",
+      "mode": "Verlauf",
+      "x": 960,
+      "y": 540,
+      "w": 1920,
+      "h": 1080,
+      "angle": 0,
+      "alpha": 1,
+      "depth": 0,
+      "count": 60,
+      "color": "#47255f",
+      "second": "#ff9858",
+      "keys": [],
+      "frag": "\nvarying vec2 v_TexCoord;\nuniform float g_Time,bright,opacity,bass;\nuniform vec3 tint,second;\nuniform vec2 g_PointerPosition;\nfloat rand(vec2 p){return fract(sin(dot(p,vec2(13.811,71.234)))*54127.41);}\nfloat n(float x){return mix(rand(vec2(floor(x))),rand(vec2(1.+floor(x))),smoothstep(0.,1.,fract(x)));}\nvoid main(){\n vec2 p=v_TexCoord; float t=g_Time*.2;\n vec3 c=mix(tint,second,smoothstep(.03,.81,p.y));\n vec2 q=(p-vec2(.65,.39))*vec2(1.777,1.);\n float r=length(q);\n c+=vec3(1.,.54,.24)*.27*exp(-r*4.);\n c=mix(c,vec3(1.,.92,.74),1.-smoothstep(.134,.136,r-.015*bass));\n c+=step(.997,rand(floor(p*vec2(400.,225.))))*.56*(1.-p.y);\n for(int j=0;j<6;j++){\n   float z=float(j);\n   float x=p.x*3.+z*8.+t*.04+g_PointerPosition.x*.05*z;\n   float peak=.43+z*.073+.13*n(x)+.065*n(x*3.)+.026*n(x*9.)+.012*n(x*30.)+.005*n(x*90.);\n   vec3 col=mix(tint*.24,second,.65-.12*z);\n   c=mix(c,col,smoothstep(peak,peak+.004,p.y));\n }\n gl_FragColor=vec4(c*bright,opacity);\n}\n"
+    }
+  ]
+}

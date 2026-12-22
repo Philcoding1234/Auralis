@@ -1,0 +1,37 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "layers": [
+    {
+      "name": "Fjord",
+      "mode": "Verlauf",
+      "x": 960,
+      "y": 540,
+      "w": 1920,
+      "h": 1080,
+      "angle": 0,
+      "alpha": 1,
+      "depth": 0,
+      "count": 60,
+      "color": "#122964",
+      "second": "#55e3c2",
+      "keys": [],
+      "frag": "\nvarying vec2 v_TexCoord;\nuniform float g_Time,bright,opacity,bass;\nuniform vec3 tint,second;\nvoid main(){\n vec2 uv=v_TexCoord;\n float t=g_Time*.3;\n vec3 c=tint*(.24+.8*uv.y);\n for(int i=1;i<=5;i++){\n    float z=float(i)*.07;\n    float y=uv.y-.30+.22*sin(t*.4+uv.x*4.+z*3.)+.09*cos(-t+uv.x*11.+z);\n    float ray=.48+.45*sin(uv.x*80.+cos(uv.x*20.+t)*4.+z+t)+.07*sin(uv.x*251.);\n    float k=exp(-abs(y)*8.)*(.60+.40*ray)*.38;\n    c+=mix(second,vec3(.5,.32,.95),uv.x)*k;\n }\n float h=uv.y-.92+.1*sin(uv.x*5.)+.05*cos(uv.x*19.)+.017*sin(uv.x*91.);\n c=mix(c,tint*.15,smoothstep(.0,.004,h));\n gl_FragColor=vec4(c*bright,opacity);\n}\n"
+    },
+    {
+      "name": "Schnee",
+      "mode": "Schnee",
+      "x": 960,
+      "y": 540,
+      "w": 1920,
+      "h": 1080,
+      "angle": 0,
+      "alpha": 0.7,
+      "depth": 0,
+      "count": 22,
+      "color": "#ffffff",
+      "second": "#7e56ef",
+      "keys": []
+    }
+  ]
+}

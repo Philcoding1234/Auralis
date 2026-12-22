@@ -1,0 +1,22 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "layers": [
+    {
+      "name": "Dünen",
+      "mode": "Verlauf",
+      "x": 960,
+      "y": 540,
+      "w": 1920,
+      "h": 1080,
+      "angle": 0,
+      "alpha": 1,
+      "depth": 0,
+      "count": 60,
+      "color": "#542763",
+      "second": "#ff7b51",
+      "keys": [],
+      "frag": "\nvarying vec2 v_TexCoord;\nuniform float g_Time,bright,opacity,bass;\nuniform vec3 tint,second;\nvoid main(){\n vec2 uv=v_TexCoord;\n float t=g_Time*.3;\n vec3 c=mix(tint,second,uv.y);\n float r=length((uv-vec2(.31,.44))*vec2(1.78,1.));\n c+=vec3(.5,.5,.4)*exp(-r*4.);\n if(r<.19) c=vec3(.96,.91,.72);\n for(int i=0;i<8;i++){\n   float z=float(i);\n   float y=uv.y-.44-z*.07+.12*sin(uv.x*4.5+z*2.+t*.25)+.04*cos(9.*uv.x-z*1.6+t*.36);\n   vec3 col=mix(second,tint*.2,z/8.);\n   c=mix(c,col*(.52+.48*exp(-y*12.)),smoothstep(.0,.004,y));\n }\n gl_FragColor=vec4(c*bright,opacity);\n}\n"
+    }
+  ]
+}

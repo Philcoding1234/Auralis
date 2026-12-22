@@ -1,0 +1,101 @@
+#!/usr/bin/python3
+import sys,os,json,argparse,subprocess
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from engine.storage import setup,install,item,items,export,check
+from engine.service import Service,config,call,ensure,options
+
+def main():
+    os.umask(0o077)
+    setup()
+    ap=argparse.ArgumentParser(description="Auralis • Linux Live-Wallpaper")
+    ap.add_argument("command",nargs="?",default="gui",choices=["gui","studio","thumb","daemon","worker","import","list","apply","status","stop","pause","quit","preview","check","render","export"])
+    ap.add_argument("args",nargs="*")
+    ap.add_argument("--screen",default="*")
+    ap.add_argument("--time",type=float,default=0)
+    ap.add_argument("--size",default="1280x720")
+    a=ap.parse_args()
+    cmd,args=a.command,a.args
+    def arg(i):
+        check(len(args)>i,"Argument fehlt. Siehe README.md")
+        return args[i]
+    if cmd=="gui":
+        from engine.gui import gui
+        return gui()
+    if cmd=="daemon":
+        return Service().run()
+    if cmd=="studio":
+        from engine.worker import studio
+        return studio()
+    if cmd=="thumb":
+        import time
+        from engine.worker import Frames,protect
+        protect()
+        f=Frames(arg(0),dict(id="*",w=384,h=216),config()|dict(fps=12,audio=False,hw=False,muted=True),True)
+        try:
+            while True:
+                sys.stdout.buffer.write(f.next())
+                sys.stdout.buffer.flush()
+                time.sleep(1/12)
+        finally:
+            f.close()
+    if cmd=="import":
+        print(install(arg(0)))
+    elif cmd=="list":
+        for row in items():
+            print(row["id"],row["kind"],row["title"])
+    elif cmd in ("worker","preview"):
+        from engine.worker import run
+        if cmd=="worker":
+            return run(arg(0),json.loads(arg(1)),json.loads(arg(2)))
+        return run(arg(0),dict(id=a.screen,w=960,h=540),config(),True)
+    elif cmd in ("apply","pause","stop","quit","status"):
+        if cmd=="apply":
+            ensure()
+        print(json.dumps(call(cmd,uid=args[0] if args else "",screen=a.screen),indent=2))
+    elif cmd=="export":
+        export(arg(0),arg(1))
+    else:
+        from engine.worker import protect
+        from engine.media import source
+        from PIL import Image
+        protect()
+        uid=arg(0)
+        _,info,path=item(uid)
+        size=tuple(map(int,a.size.split("x")))
+        check(len(size)==2 and min(size)>0 and size[0]*size[1]<=34000000,"Ausgabegröße")
+        opt=options(uid,a.screen) | {"volume":0}
+        result=dict(type=info["type"],versions=info["versions"],issues=info["issues"],features=[],status="Nicht unterstützt")
+        try:
+            check(info["ready"],"Einstieg fehlt")
+            if info["type"]=="web":
+                check(cmd=="check","Webprojekte nur als Fenster oder Desktop öffnen")
+                from engine.web import probe
+                probe(path,info["file"])
+                result.update(status="Teilweise unterstützt",features=["WebKit • HTML geladen"])
+                print(json.dumps(result,ensure_ascii=False,indent=2))
+                return 0
+            src=source(path,info,size,opt,config()|dict(hw=False))
+            try:
+                buf=src.frame(a.time,opt)
+                result["features"]+=getattr(src,"loaded",[])+["Einzelbild gerendert"]
+                result["issues"]+=getattr(src,"issues",[])
+                if hasattr(src,"gpu"):
+                    result["device"]=src.gpu.device
+                if cmd=="render":
+                    Image.frombytes("RGBA",size,buf).save(arg(1))
+                if info["type"] in ("scene","video"):
+                    result["motion"]=any(buf!=src.frame(a.time+1,opt) for _ in range(6 if info["type"]=="video" else 1))
+                result["status"]="Teilweise unterstützt" if result["issues"] or info["type"]=="scene" or (info["type"]=="video" and not result.get("motion")) else "Vollständig unterstützt (Bildprobe)"
+            finally:
+                src.close()
+        except Exception as exc:
+            result["issues"].append(str(exc))
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+        return int(result["status"]=="Nicht unterstützt")
+if __name__=="__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        print(f"Auralis • {e}",file=sys.stderr)
+        sys.exit(1)

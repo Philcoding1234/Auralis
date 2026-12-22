@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Auralis
+GenericName=Live Wallpaper Manager
+GenericName[de]=Live-Hintergrundverwaltung
+Comment=Organise local video and scene wallpapers
+Comment[de]=Lokale Video- und Szenenhintergründe verwalten
+Exec=auralis
+Icon=auralis
+Terminal=false
+StartupNotify=true
+Categories=Graphics;
+Keywords=Wallpaper;Desktop;Live;Hintergrund;

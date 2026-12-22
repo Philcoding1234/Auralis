@@ -1,0 +1,22 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "layers": [
+    {
+      "name": "Umlaufbahn",
+      "mode": "Verlauf",
+      "x": 960,
+      "y": 540,
+      "w": 1920,
+      "h": 1080,
+      "angle": 0,
+      "alpha": 1,
+      "depth": 0,
+      "count": 60,
+      "color": "#7667ef",
+      "second": "#ffb5ab",
+      "keys": [],
+      "frag": "\nvarying vec2 v_TexCoord;\nuniform float g_Time,bright,opacity,bass;\nuniform vec3 tint,second;\nfloat noise(vec2 p){return fract(sin(dot(p,vec2(44.78,92.17)))*41224.31);}\nvoid main(){\n vec2 uv=v_TexCoord;\n vec2 p=(uv-.5)*vec2(1.78,1.);\n float t=g_Time*.14;\n vec3 c=tint*.14;\n c+=step(.996,noise(floor((p+vec2(.001*t,0.))*270.)))*(.6+.4*sin(90.*p.y+t));\n float r=length(p)-.264-.015*bass;\n vec2 q=mat2(.94,.34,-.34,.94)*p;\n float d=length(q*vec2(1.,4.));\n c+=second*.11*exp(-abs(r)*12.);\n if(r<0.){\n   vec3 N=vec3(p/.28,sqrt(max(0.,1.-dot(p,p)/.0784)));\n   float k=max(0.,dot(N,normalize(vec3(.7,-.8,-.25))));\n   c=mix(tint*.12,second,pow(k,.65))+.12*second*k*sin(90.*q.y+sin(q.x*24.+t));\n }\n if((r>=0. || q.y>0.) && d>.36 && d<.72){\n   c=mix(c,mix(tint,second,smoothstep(.36,.72,d)),.47+.21*cos(140.*d+t)+.14*sin(340.*d));\n }\n gl_FragColor=vec4(c*bright,opacity);\n}\n"
+    }
+  ]
+}

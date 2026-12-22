@@ -1,0 +1,27 @@
+/usr/bin/python3 -c 'from pathlib import Path; [compile(p.read_bytes(), str(p), "exec") for p in [Path("auralis"),*Path("engine").glob("*.py"),*Path("tests").glob("*.py")]]'
+desktop-file-validate packaging/auralis.desktop
+/usr/bin/python3 -m unittest discover -s tests -v
+test_bad_shader (test_app.Tests.test_bad_shader) ... ok
+test_beach (test_app.Tests.test_beach) ... ok
+test_fft (test_app.Tests.test_fft) ... ok
+test_ipc (test_app.Tests.test_ipc) ... ok
+test_keyframes (test_app.Tests.test_keyframes) ... ok
+test_monitor_and_params (test_app.Tests.test_monitor_and_params) ... ok
+test_obj (test_app.Tests.test_obj) ... ok
+test_packed_scene (test_app.Tests.test_packed_scene) ... ok
+test_pkg (test_app.Tests.test_pkg) ... ok
+test_roundtrip (test_app.Tests.test_roundtrip) ... ok
+test_shader_and_post (test_app.Tests.test_shader_and_post) ... ok
+test_supervisor (test_app.Tests.test_supervisor) ... ok
+test_symlinks (test_app.Tests.test_symlinks) ... ok
+test_tex (test_app.Tests.test_tex) ... ok
+test_traversal (test_app.Tests.test_traversal) ... ok
+test_unknown (test_app.Tests.test_unknown) ... ok
+test_video_we_and_loop (test_app.Tests.test_video_we_and_loop) ... ok
+test_library_and_editor (test_ui.NativeUI.test_library_and_editor) ... This plugin does not support propagateSizeHints()
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.330s
+
+OK
